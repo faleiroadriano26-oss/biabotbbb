@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>BBB • BiaBot</title>
+
+<style>
+body {
+  background: linear-gradient(135deg, #0b0020, #000);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px;
+}
+
+#card {
+  max-width: 420px;
+  margin: auto;
+  background: rgba(0,0,0,0.6);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255,0,120,0.6);
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5fa2, #ff0066);
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+h1 {
+  margin-top: 15px;
+  color: #ff5fa2;
+}
+
+#texto {
+  margin-top: 20px;
+  font-size: 18px;
+  min-height: 90px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background: #ff0066;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="card">
+  <div class="avatar"></div>
+  <h1>BiaBot • BBB</h1>
+  <div id="texto">Clique pra ouvir o resumo 🔊</div>
+  <button onclick="narrar()">▶️ Ouvir Narração</button>
+</div>
+
+<script>
+const resumo = `
+Atenção, Brasil!
+O clima esquentou na casa.
+Teve indireta, cara feia e estratégia no ar.
+O paredão promete pegar fogo!
+`;
+
+function narrar() {
+  document.getElementById("texto").innerText = resumo;
+
+  const voz = new SpeechSynthesisUtterance(resumo);
+  voz.lang = "pt-BR";
+  voz.rate = 1;
+  voz.pitch = 1.1;
+  speechSynthesis.speak(voz);
+}
+</script>
+
+</body>
+</html>
